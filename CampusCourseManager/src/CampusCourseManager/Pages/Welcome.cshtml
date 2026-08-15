@@ -1,0 +1,52 @@
+@page
+@model CampusCourseManager.Pages.WelcomeModel
+@{
+    ViewData["Title"] = "Welcome";
+
+    var featureList = new List<string>
+    {
+        "Manage Students with full CRUD (Razor Pages)",
+        "Manage Courses with search and filtering (Razor Pages + EF Core)",
+        "Manage Enrollments with dropdowns and partial views (MVC)",
+        "See a live Dashboard of totals (MVC)"
+    };
+}
+
+<div class="p-4 mb-4 bg-light rounded-3">
+    <h1 class="display-5 fw-bold">@Model.Greeting, welcome to Campus Course Manager!</h1>
+    <p class="col-md-9 fs-5">
+        This application helps a training center manage <strong>Students</strong>, <strong>Courses</strong>,
+        and <strong>Enrollments</strong>. It combines two ASP.NET Core UI patterns in one solution:
+        <strong>Razor Pages</strong> for Students/Courses and <strong>MVC</strong> for the Dashboard and Enrollments.
+    </p>
+    <p class="text-muted">
+        Server time right now is <strong>@Model.ServerTime.ToString("dddd, dd MMMM yyyy HH:mm:ss")</strong>.
+    </p>
+</div>
+
+<h2>What you can do here</h2>
+<ul class="list-group mb-4">
+    @foreach (var feature in featureList)
+    {
+        <li class="list-group-item">@feature</li>
+    }
+</ul>
+
+@{
+    var currentHour = Model.ServerTime.Hour;
+}
+@if (currentHour < 9 || currentHour > 20)
+{
+    <div class="alert alert-info">
+        It's outside regular office hours, but the app never sleeps &mdash; feel free to explore anyway.
+    </div>
+}
+else
+{
+    <div class="alert alert-secondary">
+        We're within regular office hours right now &mdash; a great time to plan a course.
+    </div>
+}
+
+<a class="btn btn-primary" asp-controller="Home" asp-action="Index">Go to Dashboard</a>
+<a class="btn btn-outline-secondary" asp-page="/Feedback">Leave Feedback</a>

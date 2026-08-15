@@ -1,0 +1,11 @@
+@model CampusCourseManager.Models.Enrollment
+
+@* Renders the four data cells (Student, Course, Enrolled On, Grade) for one enrollment.
+   Reused inside <tr> elements in both Views/Enrollments/Index.cshtml and
+   Views/Home/Index.cshtml, satisfying the "Partial Views & code reuse" requirement.
+   Callers wrap this in their own <tr> so each view can append its own trailing
+   columns (e.g. action buttons) without duplicating the shared markup. *@
+<td>@Model.Student?.FullName</td>
+<td>@Model.Course?.Title</td>
+<td>@Model.EnrolledOn.ToString("yyyy-MM-dd")</td>
+<td><span class="badge bg-secondary badge-grade">@Model.Grade</span></td>

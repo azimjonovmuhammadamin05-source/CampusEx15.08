@@ -1,0 +1,26 @@
+@model CampusCourseManager.Models.Enrollment
+@{
+    ViewData["Title"] = "Enrollment Details";
+}
+
+<h1>Enrollment Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">Student</dt>
+    <dd class="col-sm-10">@Model.Student?.FullName</dd>
+
+    <dt class="col-sm-2">Course</dt>
+    <dd class="col-sm-10">@Model.Course?.Title</dd>
+
+    <dt class="col-sm-2">Enrolled On</dt>
+    <dd class="col-sm-10">@Model.EnrolledOn.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-2">Grade</dt>
+    <dd class="col-sm-10"><span class="badge bg-secondary badge-grade">@Model.Grade</span></dd>
+</dl>
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Edit</a>
+}
+<a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>

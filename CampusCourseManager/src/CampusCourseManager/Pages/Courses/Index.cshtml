@@ -1,0 +1,141 @@
+@page
+@model CampusCourseManager.Pages.Courses.IndexModel
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Courses</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="Create" class="btn btn-primary">+ New Course</a>
+    }
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto position-relative">
+        <input type="text" id="course-search-input" name="SearchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search by title or instructor" autocomplete="off" />
+        <div id="course-suggestions" class="list-group position-absolute w-100" style="z-index:1000;"></div>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+        <a asp-page="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+<p class="text-muted small">Start typing for live suggestions (powered by the <code>/api/courses</code> REST endpoint).</p>
+
+@if (!Model.Courses.Any())
+{
+    <p class="text-muted">No courses found.</p>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>
+                    <a asp-page="Index" asp-route-SortOrder="@Model.TitleSort" asp-route-SearchTerm="@Model.SearchTerm">Title</a>
+                </th>
+                <th>
+                    <a asp-page="Index" asp-route-SortOrder="@Model.CreditsSort" asp-route-SearchTerm="@Model.SearchTerm">Credits</a>
+                </th>
+                <th>
+                    <a asp-page="Index" asp-route-SortOrder="@Model.InstructorSort" asp-route-SearchTerm="@Model.SearchTerm">Instructor</a>
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var course in Model.Courses)
+        {
+            <tr>
+                <td>@course.Title</td>
+                <td>@course.Credits</td>
+                <td>@course.InstructorName</td>
+                <td class="text-end">
+                    <a asp-page="Details" asp-route-id="@course.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-page="Edit" asp-route-id="@course.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-page="Delete" asp-route-id="@course.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @if (Model.Courses.TotalPages > 1)
+    {
+    <nav aria-label="Courses pagination">
+        <ul class="pagination">
+            <li class="page-item @(Model.Courses.HasPreviousPage ? "" : "disabled")">
+                <a class="page-link" asp-page="Index"
+                   asp-route-PageIndex="@(Model.Courses.PageIndex - 1)"
+                   asp-route-SortOrder="@Model.SortOrder"
+                   asp-route-SearchTerm="@Model.SearchTerm">Previous</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link">Page @Model.Courses.PageIndex of @Model.Courses.TotalPages</span>
+            </li>
+            <li class="page-item @(Model.Courses.HasNextPage ? "" : "disabled")">
+                <a class="page-link" asp-page="Index"
+                   asp-route-PageIndex="@(Model.Courses.PageIndex + 1)"
+                   asp-route-SortOrder="@Model.SortOrder"
+                   asp-route-SearchTerm="@Model.SearchTerm">Next</a>
+            </li>
+        </ul>
+    </nav>
+    }
+}
+
+@section Scripts {
+    <script>
+        // Stretch goal: REST API consumed by JavaScript. Calls GET /api/courses
+        // (CoursesApiController) as the user types and renders quick suggestions,
+        // without a full page reload.
+        (function () {
+            const input = document.getElementById('course-search-input');
+            const box = document.getElementById('course-suggestions');
+            if (!input || !box) return;
+
+            let debounceTimer;
+
+            function clearSuggestions() {
+                box.innerHTML = '';
+            }
+
+            input.addEventListener('input', function () {
+                clearTimeout(debounceTimer);
+                const term = input.value.trim();
+                clearSuggestions();
+                if (term.length < 2) return;
+
+                debounceTimer = setTimeout(async function () {
+                    try {
+                        const response = await fetch('/api/courses?search=' + encodeURIComponent(term));
+                        if (!response.ok) return;
+                        const courses = await response.json();
+
+                        clearSuggestions();
+                        courses.forEach(function (course) {
+                            const item = document.createElement('a');
+                            item.href = '/Courses/Details/' + course.id;
+                            item.className = 'list-group-item list-group-item-action';
+                            item.textContent = course.title + ' \u2014 ' + course.instructorName + ' (' + course.credits + ' credits)';
+                            box.appendChild(item);
+                        });
+                    } catch (err) {
+                        console.error('Course suggestion lookup failed', err);
+                    }
+                }, 250);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (e.target !== input && !box.contains(e.target)) {
+                    clearSuggestions();
+                }
+            });
+        })();
+    </script>
+}

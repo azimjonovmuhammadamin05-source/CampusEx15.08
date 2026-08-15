@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<h1>About Campus Course Manager</h1>
+
+<p>
+    This project was built for the ASP.NET Core Web UI Frameworks final exam. It combines two UI
+    patterns inside a single solution that share the same Entity Framework Core / SQLite database:
+</p>
+
+<ul>
+    <li><strong>Razor Pages</strong> &mdash; used for the Welcome page, the Feedback form, and full CRUD
+        for Students and Courses. Razor Pages keep page-focused logic (the PageModel) right next to
+        the markup that uses it, which fits simple, page-centric CRUD screens well.</li>
+    <li><strong>MVC (Controllers + Views)</strong> &mdash; used for the Dashboard (<code>HomeController</code>)
+        and the Enrollments module (<code>EnrollmentsController</code>). MVC's separate Controller/View/Model
+        layers made it a natural fit for the Enrollments screens, which combine data from two other
+        entities (Student and Course) via a ViewModel and reuse a partial view.</li>
+</ul>
+
+<p>See the project README for the full breakdown of which topics map to which files.</p>

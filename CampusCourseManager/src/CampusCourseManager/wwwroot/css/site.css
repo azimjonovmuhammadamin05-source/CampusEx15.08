@@ -1,0 +1,33 @@
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.card-summary {
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+
+.card-summary .display-4 {
+  font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(0, 0, 0, .035);
+}
+
+.badge-grade {
+  font-size: .85rem;
+}

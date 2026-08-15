@@ -1,0 +1,43 @@
+@page
+@model CampusCourseManager.Pages.FeedbackModel
+@{
+    ViewData["Title"] = "Feedback";
+}
+
+<h1>Feedback</h1>
+<p class="text-muted">Tell us what you think about the app. This form does not use the database &mdash; it's a plain OnGet/OnPost example.</p>
+
+@if (Model.Submitted)
+{
+    <div class="alert alert-success">
+        <strong>Thank you!</strong> Your feedback has been received.
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" asp-antiforgery="true">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Name" class="form-label"></label>
+                <input asp-for="Input.Name" class="form-control" />
+                <span asp-validation-for="Input.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label"></label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Message" class="form-label"></label>
+                <textarea asp-for="Input.Message" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Input.Message" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+    </div>
+</div>

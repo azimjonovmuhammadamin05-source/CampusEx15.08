@@ -1,0 +1,60 @@
+@model CampusCourseManager.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+<p class="text-muted">@ViewBag.WelcomeMessage</p>
+<p class="text-muted small">Generated at: @ViewData["GeneratedAt"]</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-summary text-center p-3">
+            <div class="display-4">@Model.TotalStudents</div>
+            <div class="text-muted">Total Students</div>
+            <a asp-page="/Students/Index" class="stretched-link"></a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-summary text-center p-3">
+            <div class="display-4">@Model.TotalCourses</div>
+            <div class="text-muted">Total Courses</div>
+            <a asp-page="/Courses/Index" class="stretched-link"></a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-summary text-center p-3">
+            <div class="display-4">@Model.TotalEnrollments</div>
+            <div class="text-muted">Total Enrollments</div>
+            <a asp-controller="Enrollments" asp-action="Index" class="stretched-link"></a>
+        </div>
+    </div>
+</div>
+
+<h2>Recent Enrollments</h2>
+@if (!Model.RecentEnrollments.Any())
+{
+    <p class="text-muted">No enrollments yet.</p>
+}
+else
+{
+    <table class="table table-sm table-striped">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Enrolled On</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var enrollment in Model.RecentEnrollments)
+        {
+            <tr>
+                @* Reused partial view - also used in Views/Enrollments/Index.cshtml *@
+                @await Html.PartialAsync("_EnrollmentRow", enrollment)
+            </tr>
+        }
+        </tbody>
+    </table>
+}
